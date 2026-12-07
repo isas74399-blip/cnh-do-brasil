@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102c50">
+<meta name="theme-color" content="#071D40">
 <title>CNH Estudo</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,17 +16,18 @@
 
 body {
   margin: 0;
-  background: #ffffff;
+  background: #f5f6f7;
   color: #263548;
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   min-height: 100vh;
 }
 
 header {
-  background: #102c50;
-  color: #ffffff;
-  padding: 20px 18px;
-  border-radius: 0 0 22px 22px;
+  background: #071D40;
+  color: white;
+  min-height: 145px;
+  padding: 48px 23px 35px;
+  border-radius: 0 0 25px 25px;
 }
 
 .top {
@@ -37,29 +39,30 @@ header {
 .header-left, .header-right {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 17px;
 }
 
 .header-left strong {
-  font-size: 19px;
-  letter-spacing: 1px;
-  color: #ffffff;
+  font-size: 20px;
+  letter-spacing: 1.3px;
+  color: white;
 }
 
 .header-button {
   border: 0;
   background: transparent;
-  color: #ffffff;
+  color: white;
   padding: 3px;
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
 }
 
 .header-button svg {
-  width: 25px;
-  height: 25px;
-  stroke: #ffffff;
+  width: 27px;
+  height: 27px;
+  stroke: white;
   fill: none;
   stroke-width: 1.8;
   stroke-linecap: round;
@@ -67,89 +70,146 @@ header {
 }
 
 .avatar {
-  width: 39px;
-  height: 39px;
+  width: 41px;
+  height: 41px;
   border-radius: 50%;
-  background: #102c50;
-  border: 1.5px solid #ffffff;
-  color: #ffffff;
+  border: 1.6px solid white;
+  color: white;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: bold;
 }
 
 main {
-  padding: 22px 17px 30px;
-  max-width: 650px;
+  padding: 25px 17px 35px;
+  max-width: 720px;
   margin: auto;
 }
 
 .cards {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .service-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 100%;
-  min-height: 125px;
+  min-height: 165px;
   border: none;
-  border-radius: 15px;
-  padding: 19px;
+  border-radius: 20px;
+  padding: 23px 21px;
   text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  box-shadow: 0 4px 11px #00000018;
+  box-shadow: 0 5px 13px #00000020;
   transition: transform .15s;
 }
 
 .service-card:active { transform: scale(.985); }
 
 .service-info {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  max-width: 82%;
+  gap: 12px;
+  max-width: 62%;
 }
 
 .service-title {
-  font-size: 19px;
-  font-weight: bold;
-  letter-spacing: .4px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: .5px;
 }
 
 .service-description {
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 400;
 }
 
-.service-icon {
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
+.service-description strong { font-weight: 800; }
+
+.service-art {
+  position: absolute;
+  z-index: 1;
+  width: 48%;
+  height: 100%;
+  right: 0;
+  top: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
 }
 
-.service-icon svg {
-  width: 34px;
-  height: 34px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.service-art svg {
+  width: 100%;
+  height: 100%;
+  max-height: 155px;
+  overflow: visible;
 }
 
-.green { background: #168447; color: #ffffff; }
-.yellow { background: #e3a900; color: #000000; }
-.dark-blue { background: #0755a8; color: #ffffff; }
-.light-blue { background: #16a0d2; color: #000000; }
+.green {
+  background: #00A85A;
+  color: white;
+}
+
+.yellow {
+  background: #FFD12D;
+  color: #171717;
+}
+
+.dark-blue {
+  background: #203D9B;
+  color: white;
+}
+
+.light-blue {
+  background: #65B5E9;
+  color: #101820;
+}
+
+.home-disclaimer {
+  margin: 24px 5px 5px;
+  text-align: center;
+  color: #7b8490;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.home-footer-logos {
+  margin: 22px 0 12px;
+  padding: 17px 8px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 8px;
+  background: #f0f1f2;
+  border-radius: 12px;
+  color: #35465a;
+}
+
+.logo-demo {
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+.logo-demo small {
+  display: block;
+  font-size: 8px;
+  font-weight: normal;
+  color: #687586;
+}
 
 h2 {
   font-size: 18px;
@@ -217,13 +277,13 @@ footer {
   bottom: 0;
   left: 0;
   right: 0;
-  min-height: 76px;
+  min-height: 70px;
   background: #e7e9ec;
   border-top: 1px solid #dce1e7;
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 12px 4px max(18px, env(safe-area-inset-bottom));
+  padding: 8px 4px max(12px, env(safe-area-inset-bottom));
   z-index: 5;
 }
 
@@ -255,14 +315,12 @@ footer button.active {
   font-weight: bold;
 }
 
-/* TELAS DE ABERTURA E CARREGAMENTO */
-
 #splash {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  background: #ffffff;
+  background: white;
   z-index: 1000;
   overflow: hidden;
   opacity: 1;
@@ -279,11 +337,7 @@ footer button.active {
   object-position: center;
 }
 
-.splash-image.active {
-  display: block;
-}
-
-/* TELA DE CHAVE DE ACESSO */
+.splash-image.active { display: block; }
 
 #access {
   position: fixed;
@@ -306,13 +360,13 @@ footer button.active {
 }
 
 .access-header strong {
-  color: #ffffff;
+  color: white;
   font-size: 19px;
   letter-spacing: .7px;
 }
 
 .access-card {
-  background: #ffffff;
+  background: white;
   border-radius: 17px;
   padding: 27px 21px 25px;
   margin: 55px 19px 0;
@@ -343,7 +397,7 @@ footer button.active {
   border-radius: 9px;
   display: flex;
   align-items: center;
-  background: #ffffff;
+  background: white;
   overflow: hidden;
 }
 
@@ -390,16 +444,14 @@ footer button.active {
   border: none;
   border-radius: 30px;
   background: #0755c7;
-  color: #ffffff;
+  color: white;
   font-size: 15px;
   font-weight: bold;
   letter-spacing: .7px;
   cursor: pointer;
 }
 
-.access-enter:active {
-  transform: scale(.98);
-}
+.access-enter:active { transform: scale(.98); }
 
 .access-forgot {
   width: 100%;
@@ -454,8 +506,8 @@ footer button.active {
 
 #driver {
   padding: 0;
-  margin: -22px -17px -30px;
-  background: #ffffff;
+  margin: -25px -17px -35px;
+  background: white;
   min-height: 100vh;
   color: #263548;
 }
@@ -488,14 +540,14 @@ footer button.active {
   width: 22px;
   height: 22px;
   fill: none;
-  stroke: #ffffff;
+  stroke: white;
   stroke-width: 2.3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .driver-header strong {
-  color: #ffffff;
+  color: white;
   font-size: 18px;
   letter-spacing: 1px;
 }
@@ -507,7 +559,7 @@ footer button.active {
 }
 
 .driver-info-card {
-  background: #ffffff;
+  background: white;
   border: 1px solid #dfe3e8;
   border-radius: 12px;
   padding: 17px 15px;
@@ -593,7 +645,7 @@ footer button.active {
   min-height: 122px;
   border: 1px solid #e1e6ed;
   border-radius: 12px;
-  background: #ffffff;
+  background: white;
   color: #0755a8;
   padding: 15px 9px;
   display: flex;
@@ -638,7 +690,17 @@ body.driver-open > footer {
   display: none;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
+  .service-card {
+    min-height: 155px;
+    padding: 18px;
+  }
+
+  .service-info { max-width: 66%; }
+  .service-title { font-size: 18px; }
+  .service-description { font-size: 14px; }
+  .service-art { width: 43%; }
+
   .driver-content {
     padding-left: 11px;
     padding-right: 11px;
@@ -648,6 +710,13 @@ body.driver-open > footer {
   .driver-grid { column-gap: 8px; }
   .driver-field span { font-size: 12px; }
   .driver-service strong { font-size: 10px; }
+}
+
+@media (min-width: 600px) {
+  .service-card { min-height: 190px; }
+  .service-info { max-width: 60%; }
+  .service-title { font-size: 24px; }
+  .service-description { font-size: 18px; }
 }
 
 @media (max-height: 700px) {
@@ -670,8 +739,6 @@ body.driver-open > footer {
        alt="Carregamento do CNH Estudo">
 </div>
 
-<!-- TELA DE CHAVE DE ACESSO -->
-
 <section id="access" class="hidden">
   <div class="access-header">
     <strong>INSERIR CHAVE DE ACESSO</strong>
@@ -680,9 +747,7 @@ body.driver-open > footer {
   <div class="access-card">
     <h2 class="access-title">Digite a sua chave de acesso</h2>
 
-    <label class="access-label" for="accessPin">
-      Chave de acesso
-    </label>
+    <label class="access-label" for="accessPin">Chave de acesso</label>
 
     <div class="access-input-wrap">
       <input
@@ -695,12 +760,9 @@ body.driver-open > footer {
         placeholder="••••"
         aria-label="Digite a chave demonstrativa de quatro números">
 
-      <button
-        class="access-eye"
-        type="button"
+      <button class="access-eye" type="button"
         onclick="toggleAccessEye()"
         aria-label="Mostrar ou esconder chave">
-
         <svg id="accessEyeIcon" viewBox="0 0 24 24">
           <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
           <circle cx="12" cy="12" r="3"/>
@@ -756,72 +818,160 @@ body.driver-open > footer {
 <section id="home">
   <div class="cards">
 
+    <!-- CONDUTOR -->
     <button class="service-card green" onclick="showPage('driver')">
       <div class="service-info">
         <span class="service-title">CONDUTOR</span>
         <span class="service-description">
-          Gerencie sua <strong>habilitação</strong>
+          Gerencie sua<br><strong>habilitação</strong>
         </span>
       </div>
-      <span class="service-icon">
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+      <span class="service-art">
+        <svg viewBox="0 0 210 150">
+          <path d="M90 150 Q120 90 210 90" stroke="#8DE2B1"
+            stroke-width="12" fill="none" opacity=".55"/>
+          <path d="M110 150 Q145 100 210 105" stroke="#007B43"
+            stroke-width="5" fill="none" opacity=".5"/>
+          <circle cx="150" cy="35" r="19" fill="#D7F6E4"/>
+          <path d="M130 65 Q150 48 170 65 L180 120 H120Z"
+            fill="#E7F8ED"/>
+          <path d="M132 75 L110 110 M168 75 L190 105"
+            stroke="#E7F8ED" stroke-width="11" stroke-linecap="round"/>
+          <path d="M130 120 L120 150 M168 120 L178 150"
+            stroke="#E7F8ED" stroke-width="12" stroke-linecap="round"/>
+          <path d="M12 115 L25 90 H75 L92 115 V135 H12Z"
+            fill="#FFFFFF"/>
+          <path d="M31 91 L40 75 H64 L77 91Z" fill="#B8E8CE"/>
+          <circle cx="30" cy="135" r="9" fill="#075A38"/>
+          <circle cx="75" cy="135" r="9" fill="#075A38"/>
         </svg>
       </span>
     </button>
 
+    <!-- VEÍCULOS -->
     <button class="service-card yellow"
       onclick="openService('Veículos','Acesso ao CRLV-e e venda digital','Área educativa com informações fictícias sobre veículos e documentos.')">
+
       <div class="service-info">
         <span class="service-title">VEÍCULOS</span>
         <span class="service-description">
-          Acesso ao <strong>CRLV-e</strong>, venda digital
+          Acesso ao CRLV-e,<br><strong>venda digital</strong>
         </span>
       </div>
-      <span class="service-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M5 17h14l1-6-2-5H6l-2 5 1 6z"/>
-          <path d="M4 11h16M7 17v2m10-2v2"/>
-          <circle cx="7.5" cy="14" r="1"/>
-          <circle cx="16.5" cy="14" r="1"/>
+
+      <span class="service-art">
+        <svg viewBox="0 0 210 150">
+          <path d="M100 150 Q140 90 210 100" stroke="#E7AF00"
+            stroke-width="13" fill="none" opacity=".6"/>
+          <path d="M115 150 Q150 105 210 115" stroke="#FFF0A7"
+            stroke-width="6" fill="none"/>
+          <path d="M25 90 L42 50 Q47 40 60 40 H145 Q157 40 163 52
+            L183 90 L195 103 V128 H15 V103Z" fill="#FFFFFF"/>
+          <path d="M53 49 H145 L160 83 H38Z" fill="#C8E5F3"/>
+          <path d="M18 92 H192" stroke="#E3A900" stroke-width="5"/>
+          <rect x="23" y="100" width="25" height="13" rx="4" fill="#FFD12D"/>
+          <rect x="162" y="100" width="25" height="13" rx="4" fill="#FFD12D"/>
+          <circle cx="52" cy="128" r="13" fill="#303030"/>
+          <circle cx="158" cy="128" r="13" fill="#303030"/>
+          <circle cx="52" cy="128" r="6" fill="#BFC5CA"/>
+          <circle cx="158" cy="128" r="6" fill="#BFC5CA"/>
         </svg>
       </span>
     </button>
 
+    <!-- INFRAÇÕES -->
     <button class="service-card dark-blue"
-      onclick="openService('Infrações','Consulte informações sobre infrações','Simulação educativa de consulta de infrações. Não realiza pagamentos nem concede descontos reais.')">
+      onclick="openService('Infrações','Visualize informações sobre infrações','Simulação educativa de consulta de infrações. Não realiza pagamentos nem concede descontos reais.')">
+
       <div class="service-info">
         <span class="service-title">INFRAÇÕES</span>
         <span class="service-description">
-          Visualize informações sobre infrações e conheça a simulação de <strong>40% de desconto</strong>
+          Visualize e pague infrações<br>
+          <strong>com até 40% de desconto</strong>
         </span>
       </div>
-      <span class="service-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M6 3h9l4 4v14H6z"/>
-          <path d="M15 3v5h4M9 12h7M9 16h7"/>
+
+      <span class="service-art">
+        <svg viewBox="0 0 210 150">
+          <path d="M105 150 Q140 95 210 90" stroke="#526BC0"
+            stroke-width="12" fill="none" opacity=".7"/>
+          <path d="M120 150 Q150 110 210 105" stroke="#172E7A"
+            stroke-width="5" fill="none"/>
+          <circle cx="145" cy="31" r="17" fill="#F3D4B8"/>
+          <path d="M125 58 Q145 43 165 58 L178 125 H113Z"
+            fill="#F4F5FA"/>
+          <path d="M125 68 L104 105 M165 68 L185 105"
+            stroke="#F4F5FA" stroke-width="10" stroke-linecap="round"/>
+          <path d="M113 125 L108 150 M170 125 L180 150"
+            stroke="#E6E9F4" stroke-width="12" stroke-linecap="round"/>
+          <path d="M12 115 L25 93 H75 L92 115 V135 H12Z"
+            fill="#FFFFFF"/>
+          <path d="M32 94 L41 78 H65 L77 94Z" fill="#B8D0F0"/>
+          <circle cx="30" cy="135" r="9" fill="#152A72"/>
+          <circle cx="75" cy="135" r="9" fill="#152A72"/>
         </svg>
       </span>
     </button>
 
+    <!-- EDUCAÇÃO -->
     <button class="service-card light-blue"
       onclick="openService('Educação','Conheça nossa plataforma de cursos','Área demonstrativa de educação e cursos de trânsito.')">
+
       <div class="service-info">
         <span class="service-title">EDUCAÇÃO</span>
         <span class="service-description">
-          Conheça nossa <strong>plataforma de cursos</strong>
+          Conheça nossa<br><strong>plataforma de cursos</strong>
         </span>
       </div>
-      <span class="service-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M2 9l10-5 10 5-10 5z"/>
-          <path d="M6 11v5c3 3 9 3 12 0v-5M22 9v7"/>
+
+      <span class="service-art">
+        <svg viewBox="0 0 210 150">
+          <path d="M110 150 Q140 100 210 100" stroke="#B6E3FA"
+            stroke-width="12" fill="none" opacity=".8"/>
+          <path d="M125 150 Q160 110 210 115" stroke="#3D9EDB"
+            stroke-width="5" fill="none"/>
+          <rect x="100" y="25" width="94" height="75" rx="5"
+            fill="#FFFFFF"/>
+          <rect x="108" y="33" width="78" height="59" rx="3"
+            fill="#D7F0FF"/>
+          <path d="M120 48 H174 M120 59 H164 M120 70 H150"
+            stroke="#65B5E9" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="57" cy="48" r="17" fill="#F4D4B8"/>
+          <path d="M38 70 Q57 57 76 70 L85 123 H30Z" fill="#FFFFFF"/>
+          <path d="M40 81 L22 105 M74 81 L97 65"
+            stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+          <path d="M42 123 L35 150 M72 123 L80 150"
+            stroke="#EAF6FD" stroke-width="12" stroke-linecap="round"/>
         </svg>
       </span>
     </button>
 
   </div>
+
+  <div class="home-footer-logos">
+    <div class="logo-demo">
+      CNH ESTUDO
+      <small>DEMONSTRAÇÃO</small>
+    </div>
+    <div class="logo-demo">
+      TRÂNSITO
+      <small>EDUCATIVO</small>
+    </div>
+    <div class="logo-demo">
+      ISADORA
+      <small>PROJETO PESSOAL</small>
+    </div>
+    <div class="logo-demo">
+      BRASIL
+      <small>CONTEÚDO ILUSTRATIVO</small>
+    </div>
+  </div>
+
+  <p class="home-disclaimer">
+    CNH Estudo é um projeto independente de demonstração.
+    Não é um aplicativo oficial e não representa órgãos governamentais.
+  </p>
 </section>
 
 <section id="detail" class="hidden">
@@ -847,9 +997,7 @@ body.driver-open > footer {
   </div>
 
   <div class="driver-content">
-
     <div class="driver-info-card">
-
       <h2 class="driver-info-title">Informações do Condutor</h2>
 
       <div class="driver-field driver-name">
@@ -858,7 +1006,6 @@ body.driver-open > footer {
       </div>
 
       <div class="driver-grid">
-
         <div class="driver-field">
           <label>CPF</label>
           <span id="driverCpf" data-hidden="***.***.***-**" data-visible="000.000.000-00">***.***.***-**</span>
@@ -888,17 +1035,14 @@ body.driver-open > footer {
           <label>Data de Emissão</label>
           <span>12/12/2026</span>
         </div>
-
       </div>
 
       <div class="driver-field security-field">
         <label>Número de Segurança CNH</label>
         <div class="security-value">
           <span id="securityNumber" data-hidden="***********" data-visible="00000000000">***********</span>
-
-          <button class="security-toggle"
-            id="securityToggle"
-            onclick="toggleSecurity()"
+          <button class="security-toggle" id="securityToggle"
+            onclick="toggleSecurity"
             aria-label="Mostrar todos os dados demonstrativos"
             aria-pressed="false">
             <svg viewBox="0 0 24 24">
@@ -908,11 +1052,9 @@ body.driver-open > footer {
           </button>
         </div>
       </div>
-
     </div>
 
     <div class="driver-services">
-
       <button class="driver-service" onclick="driverServiceMessage('CNH')">
         <svg viewBox="0 0 48 48">
           <rect x="4" y="7" width="40" height="34" rx="4"/>
@@ -926,8 +1068,6 @@ body.driver-open > footer {
         <svg viewBox="0 0 48 48">
           <path d="M7 13l17-8 17 8v14c0 8-7 13-17 17C14 40 7 35 7 27z"/>
           <path d="M24 12v23M15 17l9 5 9-5M15 28h18"/>
-          <circle cx="36" cy="35" r="9" fill="#ffffff" stroke="#0755a8"/>
-          <path d="M32 35l3 3 5-6"/>
         </svg>
         <strong>SERVIÇOS PARA CNH</strong>
       </button>
@@ -936,7 +1076,6 @@ body.driver-open > footer {
         <svg viewBox="0 0 48 48">
           <circle cx="24" cy="14" r="8"/>
           <path d="M9 40c1-9 6-14 15-14s14 5 15 14z"/>
-          <path d="M24 29l2 4 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/>
         </svg>
         <strong>CADASTRO POSITIVO</strong>
       </button>
@@ -948,14 +1087,12 @@ body.driver-open > footer {
         </svg>
         <strong>CREDENCIAL DE<br>ESTACIONAMENTO</strong>
       </button>
-
     </div>
 
     <p class="driver-notice">
       Aplicativo independente de demonstração.
       Não representa documento oficial nem consulta sistemas governamentais.
     </p>
-
   </div>
 </section>
 
@@ -1022,47 +1159,32 @@ body.driver-open > footer {
 </footer>
 
 <script>
-/* NAVEGAÇÃO */
-
 function showPage(page) {
-
   document.getElementById("access").classList.add("hidden");
 
   ["home","detail","driver","vehicles","menu"].forEach(id => {
-    document.getElementById(id).classList.toggle(
-      "hidden", id !== page
-    );
+    document.getElementById(id).classList.toggle("hidden", id !== page);
   });
 
-  document.body.classList.toggle(
-    "driver-open", page === "driver"
-  );
+  document.body.classList.toggle("driver-open", page === "driver");
 
   document.querySelectorAll("footer button").forEach(button => {
-    button.classList.toggle(
-      "active", button.dataset.page === page
-    );
+    button.classList.toggle("active", button.dataset.page === page);
   });
 
   window.scrollTo(0,0);
 }
-
-/* TELA DE CHAVE */
 
 function abrirTelaAcesso() {
   const access = document.getElementById("access");
   const input = document.getElementById("accessPin");
 
   access.classList.remove("hidden");
-
   input.value = "";
   document.getElementById("accessError").textContent = "";
 
   window.scrollTo(0,0);
-
-  setTimeout(() => {
-    input.focus();
-  }, 150);
+  setTimeout(() => input.focus(), 150);
 }
 
 function toggleAccessEye() {
@@ -1071,16 +1193,14 @@ function toggleAccessEye() {
 
   if (input.type === "password") {
     input.type = "text";
-
     icon.innerHTML = `
       <path d="M3 3l18 18"/>
       <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-      <path d="M9.9 5.2A11 11 0 0 1 12 5c6.5 0 10 7 10 7a15 15 0 0 1-3.1 3.8"/>
-      <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.3 0 2.5-.3 3.6-.8"/>
+      <path d="M9.9 5.2A11 11 0 0 1 12 5c6.5 0 10 7 10 7"/>
+      <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7"/>
     `;
   } else {
     input.type = "password";
-
     icon.innerHTML = `
       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
       <circle cx="12" cy="12" r="3"/>
@@ -1092,12 +1212,9 @@ function checkAccessPin() {
   const input = document.getElementById("accessPin");
   const error = document.getElementById("accessError");
 
-  const chave = input.value;
-
-  if (chave === "1602") {
+  if (input.value === "1602") {
     error.textContent = "";
     document.getElementById("access").classList.add("hidden");
-
     showPage("home");
   } else {
     error.textContent = "Chave de acesso incorreta. Tente novamente.";
@@ -1107,9 +1224,7 @@ function checkAccessPin() {
 }
 
 function forgotAccessPin() {
-  alert(
-    "Esta é uma chave demonstrativa do CNH Estudo.\n\nChave de acesso: 1602"
-  );
+  alert("Esta é uma chave demonstrativa do CNH Estudo.\n\nChave de acesso: 1602");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -1121,13 +1236,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   input.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      checkAccessPin();
-    }
+    if (event.key === "Enter") checkAccessPin();
   });
 });
-
-/* OUTRAS FUNÇÕES */
 
 function openService(title, subtitle, description) {
   document.getElementById("detailTitle").textContent = title;
@@ -1166,10 +1277,7 @@ function toggleSecurity() {
 }
 
 function driverServiceMessage(service) {
-  alert(
-    service +
-    "\n\nEsta opção é apenas demonstrativa. Nenhum serviço oficial foi acessado."
-  );
+  alert(service + "\n\nEsta opção é apenas demonstrativa. Nenhum serviço oficial foi acessado.");
 }
 
 function demoMessage() {
@@ -1179,8 +1287,6 @@ function demoMessage() {
 function about() {
   alert("CNH Estudo: aplicativo independente de demonstração, sem validade oficial.");
 }
-
-/* SEQUÊNCIA DAS DUAS IMAGENS */
 
 window.addEventListener("load", () => {
   const splash = document.getElementById("splash");
@@ -1204,17 +1310,14 @@ window.addEventListener("load", () => {
       }, 500);
 
     }, 4000);
-
   }, 2000);
 });
-
-/* ATUALIZAÇÃO DO SERVICE WORKER */
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
       const registration = await navigator.serviceWorker.register(
-        "./sw.js?v=12",
+        "./sw.js?v=13",
         { updateViaCache: "none" }
       );
 
