@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>CNH Estudo</title>
 <link rel="manifest" href="./manifest.webmanifest">
+
 <style>
 :root{--navy:#071d40;--blue:#164b82;--bg:#f3f5f8;--text:#273443;--muted:#758293;--line:#e5e9ee}
 *{box-sizing:border-box}
@@ -86,11 +87,30 @@ input.field{width:100%;padding:13px;border:1px solid #c8d1db;border-radius:6px;m
 @media(min-width:600px){main{padding-top:24px}.home-card{height:165px}}
 </style>
 </head>
+
 <body>
 
 <div id="splash">
- <img id="splashImg" src="abertura.jpeg.JPG" alt="CNH Estudo">
+ <img id="splashImg" src="./abertura.jpeg.JPG" alt="CNH Estudo">
 </div>
+
+<!-- ABERTURA INDEPENDENTE -->
+<script>
+(function(){
+ const splash=document.getElementById('splash');
+ const img=document.getElementById('splashImg');
+
+ setTimeout(function(){
+  img.src='./carregando.png.JPG.jpg';
+ },3000);
+
+ setTimeout(function(){
+  splash.style.display='none';
+  const access=document.getElementById('access');
+  if(access) access.classList.remove('hidden');
+ },7000);
+})();
+</script>
 
 <section id="access" class="hidden">
  <div class="access-head">INSERIR CHAVE DE ACESSO</div>
@@ -129,22 +149,6 @@ const driver={name:'USUÁRIO DEMONSTRATIVO',cpf:'***.123.456-**',category:'AB',u
 const car={model:'VW / NOVO GOL 1.0 TRACK',plate:'ABC1D23',year:'2026'};
 
 let page='home',previous='home',docPage=0,showSecurity=false,showPin=false,transferStep=1,tollTab='Em aberto',vehicleAdded=false;
-
-/* ABERTURA DO APLICATIVO */
-function startSplash(){
- const splash=document.getElementById('splash');
- const splashImg=document.getElementById('splashImg');
- const access=document.getElementById('access');
-
- setTimeout(function(){
-  splashImg.src='carregando.png.JPG.jpg';
- },3000);
-
- setTimeout(function(){
-  splash.classList.add('hidden');
-  access.classList.remove('hidden');
- },7000);
-}
 
 function eye(){
  showPin=!showPin;
@@ -243,67 +247,39 @@ function doc(title,total){
 
 function render(){
  const titles={
-  home:'ISADORA',
-  driver:'CONDUTOR',
-  cnh:'HABILITAÇÃO',
-  driverServices:'CONDUTOR',
-  positive:'CADASTRO POSITIVO',
-  parking:'CREDENCIAL DE ESTACIONAMENTO',
-  vehicles:'ISADORA',
-  vehicle:'VEÍCULO',
-  recall:'RECALL',
-  licensing:'LICENCIAMENTO',
+  home:'ISADORA',driver:'CONDUTOR',cnh:'HABILITAÇÃO',
+  driverServices:'CONDUTOR',positive:'CADASTRO POSITIVO',
+  parking:'CREDENCIAL DE ESTACIONAMENTO',vehicles:'ISADORA',
+  vehicle:'VEÍCULO',recall:'RECALL',licensing:'LICENCIAMENTO',
   restrictions:'RESTRIÇÕES E INDICADORES',
   vehicleParking:'CREDENCIAL DE ESTACIONAMENTO',
-  principal:'PRINCIPAL CONDUTOR',
-  transfer:'VENDA DIGITAL',
-  toll:'PEDÁGIO ELETRÔNICO',
-  infractions:'INFRAÇÕES',
+  principal:'PRINCIPAL CONDUTOR',transfer:'VENDA DIGITAL',
+  toll:'PEDÁGIO ELETRÔNICO',infractions:'INFRAÇÕES',
   infractionDriver:'INFRAÇÕES POR INFRATOR',
   infractionVehicles:'INFRAÇÕES POR VEÍCULO',
   infractionVehicle:'INFRAÇÕES POR VEÍCULO',
-  crlv:'CRLV-e',
-  history:'HISTÓRICO DE EMISSÕES'
+  crlv:'CRLV-e',history:'HISTÓRICO DE EMISSÕES'
  };
 
  document.getElementById('headerTitle').textContent=titles[page]||'CNH ESTUDO';
-
- document.getElementById('backButton').textContent=
-  page==='home'||page==='vehicles'?'☰':'‹';
-
- document.getElementById('backButton').onclick=
-  page==='home'||page==='vehicles'?menu:back;
-
- document.getElementById('nav').classList.toggle(
-  'hidden',!['home','driver','vehicles'].includes(page)
- );
+ document.getElementById('backButton').textContent=page==='home'||page==='vehicles'?'☰':'‹';
+ document.getElementById('backButton').onclick=page==='home'||page==='vehicles'?menu:back;
+ document.getElementById('nav').classList.toggle('hidden',!['home','driver','vehicles'].includes(page));
 
  ['home','driver','vehicles'].forEach(x=>{
   document.getElementById('n-'+x).classList.toggle('active',page===x);
  });
 
  const views={
-  home:homePage,
-  driver:driverPage,
-  cnh:cnhPage,
-  driverServices:servicesPage,
-  positive:positivePage,
-  parking:parkingPage,
-  vehicles:vehiclesPage,
-  vehicle:vehiclePage,
-  recall:recallPage,
-  licensing:licensingPage,
-  restrictions:restrictionsPage,
-  vehicleParking:vehicleParkingPage,
-  principal:principalPage,
-  transfer:transferPage,
-  toll:tollPage,
-  infractions:infractionsPage,
-  infractionDriver:infractionDriverPage,
+  home:homePage,driver:driverPage,cnh:cnhPage,
+  driverServices:servicesPage,positive:positivePage,
+  parking:parkingPage,vehicles:vehiclesPage,vehicle:vehiclePage,
+  recall:recallPage,licensing:licensingPage,
+  restrictions:restrictionsPage,vehicleParking:vehicleParkingPage,
+  principal:principalPage,transfer:transferPage,toll:tollPage,
+  infractions:infractionsPage,infractionDriver:infractionDriverPage,
   infractionVehicles:infractionVehiclesPage,
-  infractionVehicle:infractionVehiclePage,
-  crlv:crlvPage,
-  history:historyPage
+  infractionVehicle:infractionVehiclePage,crlv:crlvPage,history:historyPage
  };
 
  document.getElementById('content').innerHTML=
@@ -316,26 +292,10 @@ function homePage(){
  <h2>Olá, ISADORA!</h2>
  <p class="subtitle">Selecione o serviço que deseja acessar</p>
  <div class="home-grid">
-  <button class="home-card green" onclick="go('driver')">
-   <span class="ico">▣</span>
-   <strong>CONDUTOR</strong>
-   <span>Gerencie sua habilitação</span>
-  </button>
-  <button class="home-card yellow" onclick="go('vehicles')">
-   <span class="ico">▱</span>
-   <strong>VEÍCULOS</strong>
-   <span>Acesso ao CRLV-e e venda digital</span>
-  </button>
-  <button class="home-card bluecard" onclick="go('infractions')">
-   <span class="ico">▤</span>
-   <strong>INFRAÇÕES</strong>
-   <span>Visualize informações de infrações</span>
-  </button>
-  <button class="home-card sky" onclick="location.href=GOV">
-   <span class="ico">▧</span>
-   <strong>EDUCAÇÃO</strong>
-   <span>Conheça nossa plataforma de cursos</span>
-  </button>
+  <button class="home-card green" onclick="go('driver')"><span class="ico">▣</span><strong>CONDUTOR</strong><span>Gerencie sua habilitação</span></button>
+  <button class="home-card yellow" onclick="go('vehicles')"><span class="ico">▱</span><strong>VEÍCULOS</strong><span>Acesso ao CRLV-e e venda digital</span></button>
+  <button class="home-card bluecard" onclick="go('infractions')"><span class="ico">▤</span><strong>INFRAÇÕES</strong><span>Visualize informações de infrações</span></button>
+  <button class="home-card sky" onclick="location.href=GOV"><span class="ico">▧</span><strong>EDUCAÇÃO</strong><span>Conheça nossa plataforma de cursos</span></button>
  </div>`;
 }
 
@@ -398,18 +358,12 @@ function positivePage(){
   <p>Programa relacionado ao histórico de bons condutores. Consulte os canais oficiais para conhecer as regras.</p>
   <button class="primary" onclick="msg('Nenhuma autorização foi realizada')">AUTORIZAR PARTICIPAÇÃO</button>
  </div>
- <div class="card">
-  <h3>PARCEIROS DO BOM CONDUTOR</h3>
-  <p>Conheça informações sobre parceiros e benefícios.</p>
- </div>`;
+ <div class="card"><h3>PARCEIROS DO BOM CONDUTOR</h3><p>Conheça informações sobre parceiros e benefícios.</p></div>`;
 }
 
 function parkingPage(){
  return `
- <div class="card">
-  <h3>Credencial de Estacionamento</h3>
-  <p>Informações sobre credenciais para vagas especiais.</p>
- </div>
+ <div class="card"><h3>Credencial de Estacionamento</h3><p>Informações sobre credenciais para vagas especiais.</p></div>
  <div class="service-grid">
   ${svc('♿','Credencial de idoso',"msg('Informações sobre credencial de idoso')")}
   ${svc('♿','Credencial de pessoa com deficiência',"msg('Informações sobre credencial PCD')")}
@@ -422,10 +376,7 @@ function vehiclesPage(){
  return `
  <h2>Meu(s) veículo(s)</h2>
  <button class="list-item" onclick="go('vehicle')">
-  <span>
-   <strong>${car.model}</strong>
-   <small>Placa ${car.plate} • Licenciamento ${car.year}</small>
-  </span>
+  <span><strong>${car.model}</strong><small>Placa ${car.plate} • Licenciamento ${car.year}</small></span>
   <span class="arrow">›</span>
  </button>
  <div class="card">
@@ -480,19 +431,8 @@ function licensingPage(){
 }
 
 function restrictionsPage(){
- let a=[
-  'Restrições Renavam',
-  'Comunicação de venda ativa',
-  'Multa Renainf',
-  'Restrição judicial Renajud',
-  'Ocorrência de roubo/furto ativa',
-  'Placa no novo padrão',
-  'Processo extrajudicial',
-  'Restrição de circulação'
- ];
- return `
- <p class="subtitle">${car.model}</p>
- ${a.map(x=>`<button class="list-item" onclick="msg('${x}: informação ilustrativa')"><strong>${x}</strong><span class="arrow">ⓘ</span></button>`).join('')}`;
+ let a=['Restrições Renavam','Comunicação de venda ativa','Multa Renainf','Restrição judicial Renajud','Ocorrência de roubo/furto ativa','Placa no novo padrão','Processo extrajudicial','Restrição de circulação'];
+ return `<p class="subtitle">${car.model}</p>${a.map(x=>`<button class="list-item" onclick="msg('${x}: informação ilustrativa')"><strong>${x}</strong><span class="arrow">ⓘ</span></button>`).join('')}`;
 }
 
 function vehicleParkingPage(){
@@ -519,29 +459,16 @@ function principalPage(){
  </div>`;
 }
 
-/* VENDA DIGITAL — FUNÇÃO CORRIGIDA */
 function transferPage(){
- const steps=[
-  'Dados do veículo e vendedor',
-  'Dados do comprador',
-  'Dados da venda',
-  'Revisão dos dados'
- ];
-
+ const steps=['Dados do veículo e vendedor','Dados do comprador','Dados da venda','Revisão dos dados'];
  let fields='';
 
  if(transferStep===1){
-  fields=`
-   <p>Veículo: ${car.model}<br>Placa: ${car.plate}</p>
-   <input class="field" placeholder="Nome do vendedor">`;
+  fields=`<p>Veículo: ${car.model}<br>Placa: ${car.plate}</p><input class="field" placeholder="Nome do vendedor">`;
  }else if(transferStep===2){
-  fields=`
-   <input class="field" placeholder="Nome do comprador">
-   <input class="field" placeholder="CPF fictício">`;
+  fields=`<input class="field" placeholder="Nome do comprador"><input class="field" placeholder="CPF fictício">`;
  }else if(transferStep===3){
-  fields=`
-   <input class="field" placeholder="Valor da venda">
-   <input class="field" type="date">`;
+  fields=`<input class="field" placeholder="Valor da venda"><input class="field" type="date">`;
  }else{
   fields='<p>Confira os dados preenchidos nesta simulação.</p>';
  }
@@ -553,9 +480,7 @@ function transferPage(){
   ${fields}
   <div class="action-row">
    ${transferStep>1?'<button class="secondary" onclick="transferStep--;render()">VOLTAR</button>':''}
-   <button class="primary" onclick="finishTransfer()">
-    ${transferStep===4?'FINALIZAR':'CONTINUAR'}
-   </button>
+   <button class="primary" onclick="finishTransfer()">${transferStep===4?'FINALIZAR':'CONTINUAR'}</button>
   </div>
  </div>`;
 }
@@ -591,12 +516,8 @@ function tollPage(){
 function infractionsPage(){
  return `
  <h2>Infrações</h2>
- <button class="list-item" onclick="go('infractionDriver')">
-  <strong>Por Infrator</strong><span class="arrow">›</span>
- </button>
- <button class="list-item" onclick="go('infractionVehicles')">
-  <strong>Por Veículo</strong><span class="arrow">›</span>
- </button>`;
+ <button class="list-item" onclick="go('infractionDriver')"><strong>Por Infrator</strong><span class="arrow">›</span></button>
+ <button class="list-item" onclick="go('infractionVehicles')"><strong>Por Veículo</strong><span class="arrow">›</span></button>`;
 }
 
 function infractionDriverPage(){
@@ -610,10 +531,7 @@ function infractionVehiclesPage(){
  return `
  <h2>Veículos</h2>
  <button class="list-item" onclick="go('infractionVehicle')">
-  <span>
-   <strong>${car.model}</strong>
-   <small>Placa ${car.plate}</small>
-  </span>
+  <span><strong>${car.model}</strong><small>Placa ${car.plate}</small></span>
   <span class="arrow">›</span>
  </button>`;
 }
@@ -651,23 +569,20 @@ function confirmDocument(){
 }
 
 function historyPage(){
- return `
- <div class="card">
-  <div class="empty">Nenhum registro de emissão disponível.</div>
- </div>`;
+ return `<div class="card"><div class="empty">Nenhum registro de emissão disponível.</div></div>`;
 }
 
-/* INICIA O APLICATIVO */
+/* INICIA AS TELAS DO APLICATIVO */
 render();
-startSplash();
 
 if('serviceWorker' in navigator){
  window.addEventListener('load',function(){
-  navigator.serviceWorker.register('./sw.js?v=16').catch(function(error){
+  navigator.serviceWorker.register('./sw.js?v=17').catch(function(error){
    console.log('Service Worker não registrado:',error);
   });
  });
 }
 </script>
+
 </body>
 </html>
