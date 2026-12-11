@@ -4,81 +4,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#071D40">
+<meta name="theme-color" content="#071d40">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>CNH Estudo</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <style>
-:root{--blue:#071d40;--blue2:#123d70;--bg:#f3f5f8;--green:#16864b;--yellow:#e9b928;--lightblue:#b9d9f5}
+:root{--navy:#071d40;--blue:#164b82;--bg:#f3f5f8;--text:#273443;--muted:#758293;--line:#e5e9ee}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:#202936}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text)}
 button,input{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-header{height:62px;background:var(--blue);color:white;display:flex;align-items:center;padding:0 16px;gap:15px;position:sticky;top:0;z-index:10}
-header h1{font-size:17px;letter-spacing:.5px;margin:0;flex:1}
-.header-btn{border:0;background:transparent;color:white;font-size:24px;padding:5px}
-.avatar{width:34px;height:34px;border:1px solid white;border-radius:50%;display:grid;place-items:center;font-weight:bold}
-main{padding:16px 14px 90px;max-width:650px;margin:auto}
-.page-title{font-size:20px;font-weight:bold;color:var(--blue);margin:7px 0 16px}
-.subtitle{font-size:14px;color:#657181;margin-top:-10px;margin-bottom:18px}
-.card{background:white;border-radius:12px;padding:17px;margin-bottom:13px;box-shadow:0 1px 4px #00000012}
+header{height:62px;background:var(--navy);color:white;display:flex;align-items:center;padding:0 15px;gap:14px;position:sticky;top:0;z-index:20;box-shadow:0 2px 5px #0002}
+header button{border:0;background:none;color:white;font-size:25px;padding:3px}
+header h1{font-size:16px;letter-spacing:.4px;font-weight:600;flex:1;margin:0}
+.avatar{width:34px;height:34px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+main{max-width:680px;margin:auto;padding:17px 15px 100px}
+h2{font-size:19px;color:var(--navy);margin:8px 0 17px}
+h3{font-size:16px;color:var(--navy);margin:4px 0 13px}
+p{font-size:14px;line-height:1.55}
+small{font-size:12px;color:var(--muted)}
+.subtitle{font-size:13px;color:var(--muted);margin-top:-10px;margin-bottom:17px}
+.card{background:white;border-radius:11px;padding:16px;margin-bottom:13px;box-shadow:0 1px 3px #102b4710}
 .home-grid,.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.home-card{min-height:145px;border:0;border-radius:13px;padding:17px 14px;text-align:left;color:#10243b;display:flex;flex-direction:column;justify-content:space-between}
-.home-card strong{font-size:17px}
-.home-card span{font-size:13px;line-height:1.35}
-.home-card .symbol{font-size:29px}
-.green{background:#a9d8b8}.yellow{background:#f5d978}.darkblue{background:#173e70;color:white}.sky{background:#b9d9f5}
-.service-card{background:white;border:0;border-radius:12px;min-height:105px;padding:16px;text-align:left;box-shadow:0 1px 4px #00000012;color:#183452;font-weight:bold}
-.service-card .symbol{display:block;font-size:25px;margin-bottom:12px}
-.info-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf0f3;font-size:14px}
-.info-row:last-child{border-bottom:0}
-.info-row span:first-child{color:#697586}
-.info-row strong{text-align:right}
-.notice{background:#fff4ce;border-left:4px solid #e4b52c;border-radius:7px;padding:13px;font-size:13px;line-height:1.5;margin-bottom:14px}
-.blue-notice{background:#e9f2fc;border-left:4px solid #3678b9;border-radius:7px;padding:13px;font-size:13px;margin-bottom:14px}
-.primary{background:var(--blue);color:white;border:0;border-radius:8px;padding:14px 18px;font-weight:bold;width:100%;margin-top:8px}
-.secondary{background:white;color:var(--blue);border:1px solid #9aa9ba;border-radius:8px;padding:12px 15px;font-weight:bold}
-.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.action-row button{flex:1;min-width:90px}
-.list-item{background:white;padding:17px;border-radius:10px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;border:0;width:100%;text-align:left;color:#20344d}
+.home-card{height:151px;border:0;border-radius:10px;padding:16px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;color:#102b45}
+.home-card strong{font-size:16px;letter-spacing:.3px}
+.home-card span{font-size:12px;line-height:1.4}
+.home-card .ico{font-size:27px}
+.green{background:#b4d9bd}.yellow{background:#f5dc88}.bluecard{background:#193f70;color:white}.sky{background:#c4def4}
+.service-card{border:0;background:white;min-height:108px;border-radius:10px;padding:15px;text-align:left;color:#173a60;box-shadow:0 1px 4px #00000012;font-size:13px;font-weight:bold;line-height:1.35}
+.service-card .ico{display:block;font-size:24px;margin-bottom:12px;color:#285b8b}
+.info-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.info-row:last-child{border:0}
+.info-row span{color:#718092}
+.info-row b{text-align:right;font-weight:600;color:#26384b}
+.list-item{width:100%;border:0;background:white;border-radius:9px;padding:16px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;text-align:left;color:#23374d;box-shadow:0 1px 3px #0000000d}
 .list-item strong{font-size:14px}
-.arrow{font-size:23px;color:#8290a0}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #dce1e7;display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:15}
-.bottom-nav button{border:0;background:none;color:#526276;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.bottom-nav b{font-size:21px;font-weight:normal}
-.bottom-nav button.active{color:#174e83;font-weight:bold}
-.footer-note{text-align:center;color:#8a929d;font-size:10px;margin:22px 0}
-#splash{position:fixed;inset:0;background:#071d40;z-index:1000;display:flex;align-items:center;justify-content:center}
+.list-item small{display:block;margin-top:5px}
+.arrow{font-size:23px;color:#8292a3}
+.notice{background:#fff5d8;border-left:4px solid #e2b63d;border-radius:5px;padding:12px 13px;font-size:12px;line-height:1.5;margin-bottom:13px}
+.info-box{background:#eaf2fa;border-left:4px solid #3b78ad;border-radius:5px;padding:12px;font-size:12px;line-height:1.5;margin-bottom:13px}
+.primary{background:var(--blue);border:0;border-radius:6px;color:white;padding:14px;width:100%;font-size:13px;font-weight:bold;margin-top:9px}
+.secondary{background:white;border:1px solid #b9c4cf;border-radius:6px;color:#19436d;padding:12px;font-size:12px;font-weight:bold}
+.action-row{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.action-row button{flex:1;min-width:90px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e3e7ec;display:flex;justify-content:space-around;padding:9px 0 calc(9px + env(safe-area-inset-bottom));z-index:25}
+.bottom-nav button{border:0;background:none;color:#69798b;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bottom-nav button b{font-size:21px;font-weight:normal}
+.bottom-nav button.active{color:#174d80;font-weight:bold}
+.footer{text-align:center;font-size:10px;color:#9aa4af;padding:18px 0 5px}
+#splash{position:fixed;inset:0;background:var(--navy);z-index:1000}
 #splash img{width:100%;height:100%;object-fit:cover}
-#access{position:fixed;inset:0;background:#f3f5f8;z-index:900}
-.access-top{background:var(--blue);color:white;padding:25px 20px 30px;font-size:19px;font-weight:bold}
+#access{position:fixed;inset:0;background:var(--bg);z-index:900}
+.access-head{background:var(--navy);color:white;padding:27px 20px;font-weight:bold;font-size:18px}
 .access-body{padding:25px 20px}
-.access-field{display:flex;background:white;border:1px solid #b7c1cd;border-radius:8px;align-items:center;padding:0 12px}
-.access-field input{width:100%;border:0;outline:0;padding:16px 4px;font-size:20px;letter-spacing:8px}
-.access-field button{border:0;background:none;font-size:20px}
-.access-body .forgot{display:block;border:0;background:none;color:#174f87;margin:20px auto;text-decoration:underline}
-#app{min-height:100vh}
-.doc-demo{border:2px dashed #8fa4b9;border-radius:12px;background:linear-gradient(145deg,#f8fbff,#e6edf5);padding:18px;margin:12px 0;text-align:center;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
-.doc-demo .doc-head{font-weight:bold;color:var(--blue);font-size:16px}
-.doc-demo .doc-watermark{font-size:23px;color:#9aaabd;font-weight:bold;letter-spacing:2px;margin:20px 0}
-.doc-demo p{font-size:13px;line-height:1.6;text-align:left}
+.access-input{display:flex;background:white;border:1px solid #c4ccd5;border-radius:7px;padding:0 12px;align-items:center}
+.access-input input{border:0;outline:0;width:100%;padding:15px 3px;font-size:20px;letter-spacing:8px}
+.access-input button{border:0;background:none;font-size:20px;color:#456}
+.forgot{display:block;margin:20px auto;border:0;background:none;color:#1b568c;text-decoration:underline;font-size:13px}
+.demo-tag{font-size:9px;color:#8493a3;text-align:center;margin-top:12px;letter-spacing:.5px}
+.doc{background:#f9fbfd;border:1px solid #b8c7d6;border-radius:7px;min-height:260px;padding:17px;margin:12px 0;display:flex;flex-direction:column;justify-content:space-between}
+.doc-head{display:flex;justify-content:space-between;align-items:center;color:#153e68;font-weight:bold;font-size:13px;border-bottom:1px solid #d6e0e9;padding-bottom:12px}
+.doc-watermark{text-align:center;color:#a8b6c4;font-size:23px;font-weight:bold;letter-spacing:2px;margin:20px 0}
+.doc p{font-size:12px;line-height:1.8}
+.doc-foot{font-size:9px;color:#8192a3;text-align:center;border-top:1px solid #d6e0e9;padding-top:10px}
 .dots{text-align:center;margin:10px}
-.dots button{width:8px;height:8px;border-radius:50%;border:0;background:#b9c4d0;margin:0 4px;padding:0}
-.dots button.on{background:#123d70;width:20px;border-radius:8px}
-.modal-bg{position:fixed;inset:0;background:#0008;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
-.modal{background:white;border-radius:14px;padding:22px;width:100%;max-width:440px;max-height:85vh;overflow:auto}
-.modal h3{margin-top:0;color:var(--blue)}
-.modal-close{float:right;border:0;background:none;font-size:24px}
-.tab-row{display:flex;background:#e5ebf2;border-radius:8px;padding:4px;gap:4px;margin-bottom:13px}
-.tab-row button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:6px;font-size:12px}
-.tab-row button.selected{background:white;color:var(--blue);font-weight:bold}
-.filter-row{background:#164574;color:white;padding:12px;border-radius:8px;margin-bottom:12px;font-size:13px}
-.empty{text-align:center;color:#687688;padding:55px 15px;font-size:14px;line-height:1.6}
-input.text-input{width:100%;padding:13px;border:1px solid #c5ced8;border-radius:7px;margin:8px 0}
-.vehicle-banner{background:#e8eff7;padding:14px;border-radius:10px;margin-bottom:12px}
-@media(min-width:600px){main{padding-top:24px}.home-card{min-height:165px}}
+.dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#c4cdd7;margin:0 4px}
+.dots button.on{background:#1b548a;width:20px;border-radius:8px}
+.filter{background:#164a7c;color:white;padding:13px;border-radius:6px;font-size:12px;margin-bottom:12px}
+.tabs{display:flex;background:#e7edf3;padding:4px;border-radius:7px;margin-bottom:13px;gap:4px}
+.tabs button{flex:1;border:0;background:none;padding:10px 4px;border-radius:5px;font-size:11px;color:#43576d}
+.tabs button.active{background:white;color:#173e68;font-weight:bold}
+.empty{text-align:center;color:#758394;padding:45px 15px;font-size:13px;line-height:1.6}
+.modal-bg{position:fixed;inset:0;background:#0007;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{background:white;border-radius:12px;padding:20px;width:100%;max-width:440px;max-height:85vh;overflow:auto}
+.modal h3{margin:0 0 15px}
+.modal-x{float:right;border:0;background:none;font-size:23px;color:#647386}
+input.field{width:100%;padding:13px;border:1px solid #c8d1db;border-radius:6px;margin:7px 0}
+.vehicle-top{background:#e9f0f7;padding:14px;border-radius:8px;margin-bottom:12px}
+@media(min-width:600px){main{padding-top:24px}.home-card{height:165px}}
 </style>
 </head>
 <body>
@@ -86,181 +91,104 @@ input.text-input{width:100%;padding:13px;border:1px solid #c5ced8;border-radius:
 <div id="splash"><img id="splashImg" src="abertura.jpeg.JPG" alt="CNH Estudo"></div>
 
 <section id="access" class="hidden">
-  <div class="access-top">INSERIR CHAVE DE ACESSO</div>
-  <div class="access-body">
-    <p>Digite sua chave de acesso para entrar no CNH Estudo.</p>
-    <div class="access-field">
-      <input id="accessPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
-      <button onclick="toggleAccessEye()" aria-label="Mostrar chave">◉</button>
-    </div>
-    <button class="primary" onclick="checkAccessPin()">ENTRAR</button>
-    <button class="forgot" onclick="forgotAccessPin()">ESQUECI A CHAVE DE ACESSO</button>
-    <p class="footer-note">Área demonstrativa do CNH Estudo. Não é um serviço oficial.</p>
-  </div>
+ <div class="access-head">INSERIR CHAVE DE ACESSO</div>
+ <div class="access-body">
+  <p>Digite sua chave de acesso.</p>
+  <div class="access-input"><input id="pin" type="password" maxlength="4" inputmode="numeric" placeholder="••••"><button onclick="eye()">◉</button></div>
+  <button class="primary" onclick="enter()">ENTRAR</button>
+  <button class="forgot" onclick="forgot()">ESQUECI A CHAVE DE ACESSO</button>
+  <div class="demo-tag">CNH ESTUDO • PROJETO INDEPENDENTE</div>
+ </div>
 </section>
 
 <div id="app" class="hidden">
 <header>
-  <button class="header-btn" onclick="menuAction()" aria-label="Menu">☰</button>
-  <h1 id="headerTitle">ISADORA</h1>
-  <button class="header-btn" onclick="demoMessage('Você não possui novas notificações.')">♧</button>
-  <div class="avatar">I</div>
+ <button id="backButton" onclick="menu()">☰</button>
+ <h1 id="headerTitle">ISADORA</h1>
+ <button onclick="alert('Você não possui novas notificações.')">♧</button>
+ <div class="avatar">I</div>
 </header>
 <main id="content"></main>
-<nav class="bottom-nav" id="bottomNav">
-  <button onclick="go('home')" id="nav-home" class="active"><b>⌂</b>Início</button>
-  <button onclick="go('driver')" id="nav-driver"><b>▣</b>Condutor</button>
-  <button onclick="go('vehicles')" id="nav-vehicles"><b>▱</b>Veículos</button>
-  <button onclick="menuAction()"><b>☰</b>Menu</button>
+<nav class="bottom-nav" id="nav">
+ <button id="n-home" onclick="go('home')"><b>⌂</b>Início</button>
+ <button id="n-driver" onclick="go('driver')"><b>▣</b>Condutor</button>
+ <button id="n-vehicles" onclick="go('vehicles')"><b>▱</b>Veículos</button>
+ <button onclick="menu()"><b>☰</b>Menu</button>
 </nav>
 </div>
-
 <div id="modalRoot"></div>
 
 <script>
-const GOV_URL='https://www.gov.br/transportes/pt-br/cnh-do-brasil';
-let current='home', previous='home', docPage=0, vehiclePage=0, transferStep=1, selectedTab='Em aberto';
-let vehicleConfirmed=false, securityVisible=false, accessVisible=false;
-const vehicle={model:'VW / NOVO GOL 1.0 TRACK',plate:'ABC1D23',renavam:'00000000000',year:'2026'};
+const GOV='https://www.gov.br/transportes/pt-br/cnh-do-brasil';
 const driver={name:'USUÁRIO DEMONSTRATIVO',cpf:'***.123.456-**',category:'AB',uf:'PR',expiry:'12/06/2029',issue:'12/12/2026'};
+const car={model:'VW / NOVO GOL 1.0 TRACK',plate:'ABC1D23',year:'2026'};
+let page='home',previous='home',docPage=0,showSecurity=false,showPin=false,transferStep=1,tollTab='Em aberto',vehicleAdded=false;
 
-function showSplash(){
- const img=document.getElementById('splashImg');
- setTimeout(()=>{img.src='carregando.png.JPG.jpg';},3000);
- setTimeout(()=>{
-   document.getElementById('splash').classList.add('hidden');
-   document.getElementById('access').classList.remove('hidden');
- },7000);
-}
-showSplash();
+setTimeout(()=>document.getElementById('splashImg').src='carregando.png.JPG.jpg',3000);
+setTimeout(()=>{document.getElementById('splash').classList.add('hidden');document.getElementById('access').classList.remove('hidden')},7000);
 
-function toggleAccessEye(){
- const el=document.getElementById('accessPin');
- accessVisible=!accessVisible;el.type=accessVisible?'text':'password';
-}
-function checkAccessPin(){
- if(document.getElementById('accessPin').value==='1602'){
-  document.getElementById('access').classList.add('hidden');
-  document.getElementById('app').classList.remove('hidden');
-  go('home');
- }else alert('Chave incorreta. Tente novamente.');
-}
-function forgotAccessPin(){alert('Chave demonstrativa do CNH Estudo: 1602');}
-function menuAction(){openModal('MENU',`<button class="list-item" onclick="closeModal();go('home')">Início <span>›</span></button><button class="list-item" onclick="closeModal();go('driver')">Condutor <span>›</span></button><button class="list-item" onclick="closeModal();go('vehicles')">Veículos <span>›</span></button><button class="list-item" onclick="closeModal();go('infractions')">Infrações <span>›</span></button><button class="list-item" onclick="closeModal();window.location.href=GOV_URL">Educação <span>↗</span></button>`);}
-function demoMessage(msg){alert(msg+'\n\nDemonstração: nenhuma consulta ou operação oficial foi realizada.');}
-function openModal(title,body){
- document.getElementById('modalRoot').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><h3>${title}</h3>${body}</div></div>`;
-}
-function closeModal(){document.getElementById('modalRoot').innerHTML='';}
-function go(page){
- current=page;securityVisible=false;docPage=0;vehiclePage=0;
- render();
- window.scrollTo(0,0);
-}
-function back(page){go(page||'home');}
-function setHeader(title,showBack=true){
- document.getElementById('headerTitle').textContent=title;
- const btn=document.querySelector('header .header-btn');
- btn.textContent=showBack?'‹':'☰';
- btn.onclick=showBack?()=>back(previous):menuAction;
-}
-function navActive(){
- ['home','driver','vehicles'].forEach(x=>{
-  const el=document.getElementById('nav-'+x);
-  if(el)el.classList.toggle('active',current===x);
- });
-}
-function footer(){return `<div class="footer-note">CNH ESTUDO • AMBIENTE DE DEMONSTRAÇÃO • SEM VALIDADE OFICIAL</div>`;}
-function row(label,value){return `<div class="info-row"><span>${label}</span><strong>${value}</strong></div>`;}
-function cardButton(icon,title,action){return `<button class="service-card" onclick="${action}"><span class="symbol">${icon}</span>${title}</button>`;}
+function eye(){showPin=!showPin;document.getElementById('pin').type=showPin?'text':'password'}
+function enter(){if(document.getElementById('pin').value==='1602'){document.getElementById('access').classList.add('hidden');document.getElementById('app').classList.remove('hidden');go('home')}else alert('Chave incorreta.')}
+function forgot(){alert('Chave demonstrativa: 1602')}
+function menu(){modal('MENU',`<button class="list-item" onclick="closeModal();go('home')">Início <span>›</span></button><button class="list-item" onclick="closeModal();go('driver')">Condutor <span>›</span></button><button class="list-item" onclick="closeModal();go('vehicles')">Veículos <span>›</span></button><button class="list-item" onclick="closeModal();go('infractions')">Infrações <span>›</span></button><button class="list-item" onclick="closeModal();location.href=GOV">Educação <span>↗</span></button>`)}
+function modal(title,body){document.getElementById('modalRoot').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="modal-x" onclick="closeModal()">×</button><h3>${title}</h3>${body}</div></div>`}
+function closeModal(){document.getElementById('modalRoot').innerHTML=''}
+function msg(t){alert(t+'\n\nEsta função é apenas ilustrativa. Nenhuma operação oficial foi realizada.')}
+function go(p){previous=page;page=p;docPage=0;showSecurity=false;render();window.scrollTo(0,0)}
+function back(){go(previous==='home'?'home':previous)}
+function row(a,b){return `<div class="info-row"><span>${a}</span><b>${b}</b></div>`}
+function svc(icon,name,action){return `<button class="service-card" onclick="${action}"><span class="ico">${icon}</span>${name}</button>`}
+function dots(n){return `<div class="dots">${Array.from({length:n},(_,i)=>`<button class="${i===docPage?'on':''}" onclick="docPage=${i};render()"></button>`).join('')}</div>`}
+function doc(title,total){return `<div class="doc"><div class="doc-head"><span>CNH ESTUDO</span><span>DOCUMENTO ILUSTRATIVO</span></div><div><div class="doc-watermark">DEMONSTRAÇÃO</div><p><b>${title}</b><br>Nome: ${driver.name}<br>Categoria: ${driver.category}<br>Registro: NÃO VÁLIDO<br>Emissão: ${driver.issue}<br>Veículo: ${car.model}</p></div><div class="doc-foot">MODELO FICTÍCIO • PÁGINA ${docPage+1} DE ${total}</div></div>`}
 function render(){
- const content=document.getElementById('content');
- document.getElementById('bottomNav').classList.toggle('hidden',!['home','driver','vehicles'].includes(current));
- let html='';
- switch(current){
- case 'home':setHeader('ISADORA',false);html=homePage();break;
- case 'driver':setHeader('CONDUTOR');html=driverPage();break;
- case 'cnh':setHeader('HABILITAÇÃO');html=cnhPage();break;
- case 'driverServices':setHeader('CONDUTOR');html=driverServicesPage();break;
- case 'positive':setHeader('CADASTRO POSITIVO');html=positivePage();break;
- case 'parking':setHeader('CREDENCIAL DE ESTACIONAMENTO');html=parkingPage();break;
- case 'vehicles':setHeader('VEÍCULOS',false);html=vehiclesPage();break;
- case 'vehicle':setHeader('VEÍCULO');html=vehiclePageView();break;
- case 'licensing':setHeader('LICENCIAMENTO');html=licensingPage();break;
- case 'restrictions':setHeader('RESTRIÇÕES E INDICADORES');html=restrictionsPage();break;
- case 'vehicleParking':setHeader('CREDENCIAL DE ESTACIONAMENTO');html=vehicleParkingPage();break;
- case 'principal':setHeader('PRINCIPAL CONDUTOR');html=principalPage();break;
- case 'transfer':setHeader('VENDA DIGITAL');html=transferPage();break;
- case 'toll':setHeader('PEDÁGIO ELETRÔNICO');html=tollPage();break;
- case 'infractions':setHeader('INFRAÇÕES');html=infractionsPage();break;
- case 'infractionDriver':setHeader('INFRAÇÕES POR INFRATOR');html=infractionDriverPage();break;
- case 'infractionVehicles':setHeader('INFRAÇÕES POR VEÍCULO');html=infractionVehiclesPage();break;
- case 'infractionVehicle':setHeader('INFRAÇÕES POR VEÍCULO');html=infractionVehiclePage();break;
- case 'recall':setHeader('RECALL');html=recallPage();break;
- case 'crlv':setHeader('CRLV-e');html=crlvPage();break;
- case 'history':setHeader('HISTÓRICO DE EMISSÕES');html=historyPage();break;
- default:setHeader('CNH ESTUDO');html=homePage();
- }
- content.innerHTML=html+footer();
- navActive();
+ const titles={home:'ISADORA',driver:'CONDUTOR',cnh:'HABILITAÇÃO',driverServices:'CONDUTOR',positive:'CADASTRO POSITIVO',parking:'CREDENCIAL DE ESTACIONAMENTO',vehicles:'ISADORA',vehicle:'VEÍCULO',recall:'RECALL',licensing:'LICENCIAMENTO',restrictions:'RESTRIÇÕES E INDICADORES',vehicleParking:'CREDENCIAL DE ESTACIONAMENTO',principal:'PRINCIPAL CONDUTOR',transfer:'VENDA DIGITAL',toll:'PEDÁGIO ELETRÔNICO',infractions:'INFRAÇÕES',infractionDriver:'INFRAÇÕES POR INFRATOR',infractionVehicles:'INFRAÇÕES POR VEÍCULO',infractionVehicle:'INFRAÇÕES POR VEÍCULO',crlv:'CRLV-e',history:'HISTÓRICO DE EMISSÕES'};
+ document.getElementById('headerTitle').textContent=titles[page]||'CNH ESTUDO';
+ document.getElementById('backButton').textContent=page==='home'||page==='vehicles'?'☰':'‹';
+ document.getElementById('backButton').onclick=page==='home'||page==='vehicles'?menu:back;
+ document.getElementById('nav').classList.toggle('hidden',!['home','driver','vehicles'].includes(page));
+ ['home','driver','vehicles'].forEach(x=>document.getElementById('n-'+x).classList.toggle('active',page===x));
+ const views={
+ home:homePage,driver:driverPage,cnh:cnhPage,driverServices:servicesPage,positive:positivePage,parking:parkingPage,vehicles:vehiclesPage,vehicle:vehiclePage,recall:recallPage,licensing:licensingPage,restrictions:restrictionsPage,vehicleParking:vehicleParkingPage,principal:principalPage,transfer:transferPage,toll:tollPage,infractions:infractionsPage,infractionDriver:infractionDriverPage,infractionVehicles:infractionVehiclesPage,infractionVehicle:infractionVehiclePage,crlv:crlvPage,history:historyPage
+ };
+ document.getElementById('content').innerHTML=(views[page]||homePage)()+`<div class="footer">CNH ESTUDO • PROJETO INDEPENDENTE</div>`;
 }
-function homePage(){return `<h2 class="page-title">Olá, ISADORA!</h2><p class="subtitle">O que você deseja acessar?</p><div class="home-grid">
-<button class="home-card green" onclick="go('driver')"><span class="symbol">▣</span><strong>CONDUTOR</strong><span>Gerencie sua habilitação</span></button>
-<button class="home-card yellow" onclick="go('vehicles')"><span class="symbol">▱</span><strong>VEÍCULOS</strong><span>Acesso ao CRLV-e, venda digital</span></button>
-<button class="home-card darkblue" onclick="go('infractions')"><span class="symbol">▤</span><strong>INFRAÇÕES</strong><span>Visualize infrações e informações demonstrativas</span></button>
-<button class="home-card sky" onclick="window.location.href=GOV_URL"><span class="symbol">▧</span><strong>EDUCAÇÃO</strong><span>Conheça nossa plataforma de cursos</span></button>
-</div>`;}
-function driverPage(){return `<h2 class="page-title">Informações do Condutor</h2><div class="card"><div class="notice">Dados fictícios para demonstração. Não representam uma habilitação real.</div>${row('Nome',driver.name)}${row('CPF',driver.cpf)}${row('Categoria',driver.category)}${row('UF',driver.uf)}${row('Validade',driver.expiry)}${row('Emissão',driver.issue)}${row('Número de segurança',securityVisible?'00000000000':'•••••••••••')}<button class="secondary" style="width:100%;margin-top:12px" onclick="securityVisible=!securityVisible;render()">◉ ${securityVisible?'Ocultar':'Visualizar'} número demonstrativo</button></div><div class="service-grid">
-${cardButton('▣','CNH',"go('cnh')")}
-${cardButton('⚙','Serviços para CNH',"go('driverServices')")}
-${cardButton('★','Cadastro Positivo',"go('positive')")}
-${cardButton('♿','Credencial de Estacionamento',"go('parking')")}
-</div>`;}
-function docCard(title,number){
- return `<div class="doc-demo"><div class="doc-head">CNH ESTUDO<br>DOCUMENTO FICTÍCIO</div><div><div class="doc-watermark">DEMONSTRAÇÃO</div><p><b>Nome:</b> ${driver.name}<br><b>Categoria:</b> ${driver.category}<br><b>Registro:</b> NÃO VÁLIDO<br><b>Emissão:</b> ${driver.issue}</p></div><small>MODELO ILUSTRATIVO • PÁGINA ${number}</small></div>`;
-}
-function carouselDots(total,active,fn){return `<div class="dots">${Array.from({length:total},(_,i)=>`<button class="${i===active?'on':''}" onclick="${fn}(${i})"></button>`).join('')}</div>`;}
-function cnhPage(){return `<div class="notice">Esta é uma representação fictícia de uma habilitação para fins de estudo. Não é documento oficial.</div>${docCard('CNH',docPage+1)}${carouselDots(3,docPage,'setDocPage')}<div class="action-row"><button class="secondary" onclick="setDocPage((docPage+1)%3)">PRÓXIMA PÁGINA</button><button class="secondary" onclick="go('history')">HISTÓRICO DE EMISSÕES</button></div><div class="action-row"><button class="secondary" onclick="demoMessage('Exportação indisponível nesta demonstração.')">EXPORTAR</button><button class="secondary" onclick="demoMessage('Remoção indisponível nesta demonstração.')">REMOVER</button><button class="secondary" onclick="demoMessage('Não existe QR Code oficial nesta demonstração.')">COPIAR QR CODE</button></div>`;}
-function setDocPage(n){docPage=n;render();}
-function driverServicesPage(){return `<h2 class="page-title">Serviços para CNH</h2><div class="card">${row('Nome',driver.name)}${row('Categoria',driver.category)}${row('Validade',driver.expiry)}</div><div class="service-grid">
-${cardButton('⇄','Alteração de categoria',"demoMessage('Informações sobre alteração de categoria.')")}
-${cardButton('↻','Reiniciar habilitação',"demoMessage('Informações sobre reinício de habilitação.')")}
-${cardButton('▣','Exames toxicológicos',"demoMessage('Informações sobre exames toxicológicos.')")}
-${cardButton('▤','Cursos especializados',"demoMessage('Informações sobre cursos especializados.')")}
-</div>`;}
-function positivePage(){return `<div class="notice">Sua participação não está autorizada neste ambiente demonstrativo.</div><div class="card"><h3>O QUE É O CADASTRO POSITIVO DE CONDUTORES?</h3><p>É uma iniciativa relacionada ao histórico de bons condutores. Consulte os canais oficiais para conhecer as regras.</p><button class="primary" onclick="demoMessage('Nenhuma autorização foi realizada.')">AUTORIZAR PARTICIPAÇÃO</button></div><div class="card"><h3>PARCEIROS DO BOM CONDUTOR</h3><p>Informações ilustrativas sobre parceiros e benefícios.</p><button class="secondary" style="width:100%" onclick="demoMessage('Consulta demonstrativa.')">CONSULTAR PARCEIROS</button></div>`;}
-function parkingPage(){return `<div class="card"><h3>Credencial de Estacionamento</h3><p>Consulte informações sobre credenciais para vagas especiais. A emissão oficial depende dos canais e requisitos aplicáveis.</p><div class="notice">Demonstração. Não é possível emitir credenciais por este aplicativo.</div></div><div class="service-grid">
-${cardButton('♿','Credencial de idoso',"demoMessage('Acesso demonstrativo à credencial de idoso.')")}
-${cardButton('♿','Credencial de pessoa com deficiência',"demoMessage('Acesso demonstrativo à credencial PCD.')")}
-${cardButton('▤','Histórico de emissões',"go('history')")}
-${cardButton('▣','Consultar vínculo do veículo',"demoMessage('Nenhum vínculo oficial foi consultado.')")}
-</div>`;}
-function vehiclesPage(){return `<h2 class="page-title">Meu(s) veículo(s)</h2><button class="list-item" onclick="go('vehicle')"><span><strong>${vehicle.model}</strong><br><small>Placa ${vehicle.plate} • Licenciamento ${vehicle.year}</small></span><span class="arrow">›</span></button><div class="card"><div class="notice">Veículo e placa fictícios para demonstração.</div><button class="primary" onclick="go('crlv')">CRLV-e • DOCUMENTO DEMONSTRATIVO</button>${vehicleConfirmed?'<p style="color:#16864b;font-size:13px">✓ Documento demonstrativo adicionado.</p>':''}</div>`;}
-function vehiclePageView(){return `<div class="card"><div class="notice">Dados fictícios. Não representam consulta ao sistema oficial.</div>${row('Marca / Modelo',vehicle.model)}${row('Placa',vehicle.plate)}${row('Renavam',securityVisible?'00000000000':'•••••••••••')}${row('Ano de licenciamento',vehicle.year)}<button class="secondary" style="width:100%;margin-top:10px" onclick="securityVisible=!securityVisible;render()">◉ Mostrar / ocultar Renavam demonstrativo</button></div><h3>Serviços do veículo</h3><div class="service-grid">
-${cardButton('ⓘ','Recall',"go('recall')")}
-${cardButton('▤','Licenciamento',"go('licensing')")}
-${cardButton('⚑','Restrições e Indicadores',"go('restrictions')")}
-${cardButton('♿','Credencial de Estacionamento',"go('vehicleParking')")}
-${cardButton('♙','Principal Condutor',"go('principal')")}
-${cardButton('⇄','Transferência',"go('transfer')")}
-${cardButton('◷','Pedágio Eletrônico',"go('toll')")}
-</div>`;}
-function recallPage(){return `<div class="card" style="text-align:center;padding:30px 18px"><div style="font-size:42px;color:#2874b8">ⓘ</div><h3>Consulta demonstrativa</h3><p>Não há registro de recall pendente para o veículo nesta demonstração.</p><button class="primary" onclick="back('vehicle')">ENTENDI</button></div>`;}
-function licensingPage(){return `<div class="notice">Documento ilustrativo, sem validade legal. Não substitui o CRLV-e oficial.</div>${docCard('Licenciamento',docPage+1)}${carouselDots(4,docPage,'setDocPage')}<button class="secondary" style="width:100%" onclick="setDocPage((docPage+1)%4)">PRÓXIMA PÁGINA</button><div class="action-row"><button class="secondary" onclick="demoMessage('Compartilhamento desativado na demonstração.')">COMPARTILHAR</button><button class="secondary" onclick="demoMessage('Exportação desativada na demonstração.')">EXPORTAR</button><button class="secondary" onclick="demoMessage('Remoção desativada na demonstração.')">REMOVER</button></div>`;}
-function restrictionsPage(){let items=['Restrições Renavam','Comunicação de venda ativa','Multa Renainf','Restrição judicial Renajud','Ocorrência de roubo/furto ativa','Placa no novo padrão','Processo extrajudicial','Restrição de circulação'];return `<p class="subtitle">${vehicle.model}</p><div class="notice">Informações fictícias para demonstração. Nenhuma base oficial foi consultada.</div>${items.map((x,i)=>`<button class="list-item" onclick="demoMessage('${x}: informação ilustrativa, sem consulta oficial.')"><strong>${x}</strong><span class="arrow">ⓘ</span></button>`).join('')}`;}
-function vehicleParkingPage(){return `<p class="subtitle">Histórico de vinculações por veículo</p><div class="card">${row('Veículo',vehicle.model)}${row('Placa',vehicle.plate)}<div class="empty">Não há registro de histórico de vinculações.</div></div>`;}
-function principalPage(){return `<div class="card"><h3>Indicar principal condutor</h3><p>Informe os dados apenas nos canais oficiais. Esta tela não envia informações.</p><input class="text-input" placeholder="CPF do principal condutor" inputmode="numeric" maxlength="14"><div class="notice">Ao indicar um condutor, o CRLV-e poderá ser compartilhado conforme as regras do serviço oficial. Esta demonstração não compartilha documentos.</div><div class="action-row"><button class="secondary" onclick="back('vehicle')">CANCELAR</button><button class="primary" onclick="demoMessage('Nenhuma indicação foi enviada.')">INDICAR</button></div></div>`;}
-function transferPage(){let steps=['Dados do veículo e vendedor','Dados do comprador','Dados da venda','Revisão dos dados'];return `<div class="card"><p><b>Etapa ${transferStep} de 4</b></p><div class="filter-row">${steps[transferStep-1]}</div><div class="notice">Fluxo ilustrativo. Nenhuma venda ou transferência real será registrada.</div>${transferStep===1?`<p>Veículo: ${vehicle.model}</p><p>Placa: ${vehicle.plate}</p><input class="text-input" placeholder="Nome do vendedor (fictício)">`:transferStep===2?`<input class="text-input" placeholder="Nome do comprador (fictício)"><input class="text-input" placeholder="CPF fictício">`:transferStep===3?`<input class="text-input" placeholder="Valor da venda (exemplo)"><input class="text-input" placeholder="Data da venda">`:`<p>Revise os dados fictícios preenchidos. Nenhuma informação será transmitida.</p>`}<div class="action-row">${transferStep>1?'<button class="secondary" onclick="transferStep--;render()">VOLTAR</button>':''}<button class="primary" onclick="${transferStep===4?'demoMessage(\\'Transferência não realizada. Esta é apenas uma demonstração.\\')':'transferStep++;render()'}">${transferStep===4?'FINALIZAR DEMONSTRAÇÃO':'CONTINUAR'}</button></div></div>`;}
-function tollPage(){let tabs=['Em aberto','Todas','Concessionárias'];return `<div class="tab-row">${tabs.map(t=>`<button class="${selectedTab===t?'selected':''}" onclick="selectedTab='${t}';render()">${t}</button>`).join('')}</div><div class="card"><p><b>Filtros</b></p><div class="action-row">${['Pendente','Vencida','Em processamento','Paga','Isenta','Cancelada'].map(t=>`<button class="secondary" onclick="demoMessage('Filtro: ${t}')">${t}</button>`).join('')}</div><p style="margin-top:18px">Período</p><input class="text-input" type="date"><input class="text-input" type="date"><div class="empty">Nenhuma passagem encontrada.</div><small>Quantidade: 0 • Período selecionado</small></div>`;}
-function infractionsPage(){return `<h2 class="page-title">Infrações</h2><button class="list-item" onclick="go('infractionDriver')"><strong>Por Infrator</strong><span class="arrow">›</span></button><button class="list-item" onclick="go('infractionVehicles')"><strong>Por Veículo</strong><span class="arrow">›</span></button>`;}
-function infractionDriverPage(){return `<div class="filter-row">Filtro de consulta • Período demonstrativo</div><div class="notice">Sistema de Notificação Eletrônica (SNE): consulte os canais oficiais para informações sobre notificações e descontos.</div><div class="empty">Você não possui infrações registradas para o filtro informado.</div>`;}
-function infractionVehiclesPage(){return `<h2 class="page-title">Veículos</h2><button class="list-item" onclick="go('infractionVehicle')"><span><strong>${vehicle.model}</strong><br><small>Placa ${vehicle.plate}</small></span><span class="arrow">›</span></button>`;}
-function infractionVehiclePage(){return `<div class="filter-row">Filtro de consulta • Período demonstrativo</div><div class="notice">Sistema de Notificação Eletrônica (SNE): consulte os canais oficiais para informações sobre notificações e descontos.</div><div class="empty">Você não possui infrações registradas para o filtro informado.</div>`;}
-function crlvPage(){return `<div class="notice">CRLV-e demonstrativo. Não é documento oficial, não possui validade e não pode ser usado para circulação.</div>${docCard('CRLV-e',docPage+1)}${carouselDots(4,docPage,'setDocPage')}<button class="secondary" style="width:100%" onclick="setDocPage((docPage+1)%4)">PRÓXIMA PÁGINA</button><div class="action-row"><button class="secondary" onclick="demoMessage('Compartilhamento não disponível.')">COMPARTILHAR</button><button class="secondary" onclick="demoMessage('Exportação não disponível.')">EXPORTAR</button><button class="secondary" onclick="demoMessage('Remoção não disponível.')">REMOVER</button></div><button class="primary" onclick="confirmDemoDocument()">ADICIONAR DOCUMENTO DEMONSTRATIVO</button>`;}
-function confirmDemoDocument(){openModal('DEMONSTRAÇÃO',`<div style="text-align:center;font-size:38px;color:#16864b">✓</div><p>Você adicionou seu documento demonstrativo com sucesso. Deseja avaliar o aplicativo?</p><button class="secondary" style="width:100%;margin:5px 0" onclick="vehicleConfirmed=true;closeModal();go('vehicles')">MAIS TARDE</button><button class="secondary" style="width:100%;margin:5px 0" onclick="vehicleConfirmed=true;closeModal();go('vehicles')">AVALIAR</button><button class="secondary" style="width:100%;margin:5px 0" onclick="vehicleConfirmed=true;closeModal();go('vehicles')">NÃO, OBRIGADO</button>`);}
-function historyPage(){return `<div class="card"><div class="empty">Nenhum registro de emissão disponível nesta demonstração.</div></div>`;}
+function homePage(){return `<h2>Olá, ISADORA!</h2><p class="subtitle">Selecione o serviço que deseja acessar</p><div class="home-grid">
+<button class="home-card green" onclick="go('driver')"><span class="ico">▣</span><strong>CONDUTOR</strong><span>Gerencie sua habilitação</span></button>
+<button class="home-card yellow" onclick="go('vehicles')"><span class="ico">▱</span><strong>VEÍCULOS</strong><span>Acesso ao CRLV-e e venda digital</span></button>
+<button class="home-card bluecard" onclick="go('infractions')"><span class="ico">▤</span><strong>INFRAÇÕES</strong><span>Visualize informações de infrações</span></button>
+<button class="home-card sky" onclick="location.href=GOV"><span class="ico">▧</span><strong>EDUCAÇÃO</strong><span>Conheça nossa plataforma de cursos</span></button>
+</div>`}
+function driverPage(){return `<h2>Informações do Condutor</h2><div class="card">${row('Nome',driver.name)}${row('CPF',driver.cpf)}${row('Categoria',driver.category)}${row('UF',driver.uf)}${row('Validade',driver.expiry)}${row('Emissão',driver.issue)}${row('Número de segurança',showSecurity?'00000000000':'•••••••••••')}<button class="secondary" style="width:100%;margin-top:12px" onclick="showSecurity=!showSecurity;render()">◉ Visualizar número de segurança</button></div><div class="service-grid">
+${svc('▣','CNH',"go('cnh')")}${svc('⚙','Serviços para CNH',"go('driverServices')")}${svc('★','Cadastro Positivo',"go('positive')")}${svc('♿','Credencial de Estacionamento',"go('parking')")}
+</div>`}
+function cnhPage(){return `<div class="card">${doc('CARTEIRA DE HABILITAÇÃO',3)}${dots(3)}<button class="secondary" style="width:100%" onclick="go('history')">HISTÓRICO DE EMISSÕES DA CNH</button><div class="action-row"><button class="secondary" onclick="msg('Exportação indisponível')">EXPORTAR</button><button class="secondary" onclick="msg('Remoção indisponível')">REMOVER</button><button class="secondary" onclick="msg('QR Code não disponível')">COPIAR QR CODE</button></div></div>`}
+function servicesPage(){return `<h2>Serviços para CNH</h2><div class="card">${row('Nome',driver.name)}${row('Categoria',driver.category)}${row('Validade',driver.expiry)}</div><div class="service-grid">
+${svc('⇄','Alteração de categoria',"msg('Informações sobre alteração de categoria')")}${svc('↻','Reiniciar habilitação',"msg('Informações sobre reinício de habilitação')")}${svc('▣','Exames toxicológicos',"msg('Informações sobre exames toxicológicos')")}${svc('▤','Cursos especializados',"msg('Informações sobre cursos especializados')")}
+</div>`}
+function positivePage(){return `<div class="notice">Participação não autorizada neste ambiente.</div><div class="card"><h3>O QUE É O CADASTRO POSITIVO DE CONDUTORES?</h3><p>Programa relacionado ao histórico de bons condutores. Consulte os canais oficiais para conhecer as regras.</p><button class="primary" onclick="msg('Nenhuma autorização foi realizada')">AUTORIZAR PARTICIPAÇÃO</button></div><div class="card"><h3>PARCEIROS DO BOM CONDUTOR</h3><p>Conheça informações sobre parceiros e benefícios.</p></div>`}
+function parkingPage(){return `<div class="card"><h3>Credencial de Estacionamento</h3><p>Informações sobre credenciais para vagas especiais.</p></div><div class="service-grid">
+${svc('♿','Credencial de idoso',"msg('Informações sobre credencial de idoso')")}${svc('♿','Credencial de pessoa com deficiência',"msg('Informações sobre credencial PCD')")}${svc('▤','Histórico de emissões',"go('history')")}${svc('▣','Consultar vínculo do veículo',"msg('Consulta ilustrativa')")}
+</div>`}
+function vehiclesPage(){return `<h2>Meu(s) veículo(s)</h2><button class="list-item" onclick="go('vehicle')"><span><strong>${car.model}</strong><small>Placa ${car.plate} • Licenciamento ${car.year}</small></span><span class="arrow">›</span></button><div class="card"><button class="primary" onclick="go('crlv')">CRLV-e</button>${vehicleAdded?'<p style="color:#16864b">✓ Documento adicionado</p>':''}</div>`}
+function vehiclePage(){return `<div class="card">${row('Marca / Modelo',car.model)}${row('Placa',car.plate)}${row('Renavam',showSecurity?'00000000000':'•••••••••••')}${row('Licenciamento',car.year)}<button class="secondary" style="width:100%;margin-top:10px" onclick="showSecurity=!showSecurity;render()">◉ Mostrar / ocultar Renavam</button></div><h3>Serviços do veículo</h3><div class="service-grid">
+${svc('ⓘ','Recall',"go('recall')")}${svc('▤','Licenciamento',"go('licensing')")}${svc('⚑','Restrições e Indicadores',"go('restrictions')")}${svc('♿','Credencial de Estacionamento',"go('vehicleParking')")}${svc('♙','Principal Condutor',"go('principal')")}${svc('⇄','Transferência',"go('transfer')")}${svc('◷','Pedágio Eletrônico',"go('toll')")}
+</div>`}
+function recallPage(){return `<div class="card" style="text-align:center;padding:30px"><div style="font-size:38px;color:#2874b8">ⓘ</div><h3>Consulta de Recall</h3><p>Não há registro de recall pendente para o veículo.</p><button class="primary" onclick="go('vehicle')">ENTENDI</button></div>`}
+function licensingPage(){return `<div class="card">${doc('LICENCIAMENTO DO VEÍCULO',4)}${dots(4)}<button class="secondary" style="width:100%" onclick="docPage=(docPage+1)%4;render()">PRÓXIMA PÁGINA</button><div class="action-row"><button class="secondary" onclick="msg('Compartilhamento indisponível')">COMPARTILHAR</button><button class="secondary" onclick="msg('Exportação indisponível')">EXPORTAR</button><button class="secondary" onclick="msg('Remoção indisponível')">REMOVER</button></div></div>`}
+function restrictionsPage(){let a=['Restrições Renavam','Comunicação de venda ativa','Multa Renainf','Restrição judicial Renajud','Ocorrência de roubo/furto ativa','Placa no novo padrão','Processo extrajudicial','Restrição de circulação'];return `<p class="subtitle">${car.model}</p>${a.map(x=>`<button class="list-item" onclick="msg('${x}: informação ilustrativa')"><strong>${x}</strong><span class="arrow">ⓘ</span></button>`).join('')}`}
+function vehicleParkingPage(){return `<p class="subtitle">Histórico de vinculações por veículo</p><div class="card">${row('Veículo',car.model)}${row('Placa',car.plate)}<div class="empty">Não há registro de histórico de vinculações.</div></div>`}
+function principalPage(){return `<div class="card"><h3>Indicar principal condutor</h3><p>Informe os dados nos canais oficiais.</p><input class="field" placeholder="CPF do principal condutor" inputmode="numeric"><div class="notice">Esta tela não envia dados nem compartilha documentos.</div><div class="action-row"><button class="secondary" onclick="go('vehicle')">CANCELAR</button><button class="primary" onclick="msg('Nenhuma indicação foi enviada')">INDICAR</button></div></div>`}
+function transferPage(){let s=['Dados do veículo e vendedor','Dados do comprador','Dados da venda','Revisão dos dados'];return `<div class="card"><p><b>Etapa ${transferStep} de 4</b></p><div class="filter">${s[transferStep-1]}</div>${transferStep===1?`<p>Veículo: ${car.model}<br>Placa: ${car.plate}</p><input class="field" placeholder="Nome do vendedor">`:transferStep===2?`<input class="field" placeholder="Nome do comprador"><input class="field" placeholder="CPF fictício">`:transferStep===3?`<input class="field" placeholder="Valor da venda"><input class="field" type="date">`:'<p>Confira os dados preenchidos nesta simulação.</p>'}<div class="action-row">${transferStep>1?'<button class="secondary" onclick="transferStep--;render()">VOLTAR</button>':''}<button class="primary" onclick="${transferStep===4?'msg(\\'Simulação finalizada. Nenhuma transferência foi realizada.\\')':'transferStep++;render()'}">${transferStep===4?'FINALIZAR':'CONTINUAR'}</button></div></div>`}
+function tollPage(){return `<div class="tabs">${['Em aberto','Todas','Concessionárias'].map(t=>`<button class="${tollTab===t?'active':''}" onclick="tollTab='${t}';render()">${t}</button>`).join('')}</div><div class="card"><b>Filtros</b><div class="action-row">${['Pendente','Vencida','Em processamento','Paga','Isenta','Cancelada'].map(t=>`<button class="secondary" onclick="msg('Filtro ${t}')">${t}</button>`).join('')}</div><p>Período</p><input class="field" type="date"><input class="field" type="date"><div class="empty">Nenhuma passagem encontrada.</div><small>Quantidade: 0</small></div>`}
+function infractionsPage(){return `<h2>Infrações</h2><button class="list-item" onclick="go('infractionDriver')"><strong>Por Infrator</strong><span class="arrow">›</span></button><button class="list-item" onclick="go('infractionVehicles')"><strong>Por Veículo</strong><span class="arrow">›</span></button>`}
+function infractionDriverPage(){return `<div class="filter">Filtro de consulta • Período</div><div class="notice">Sistema de Notificação Eletrônica (SNE): consulte os canais oficiais para informações sobre notificações e descontos.</div><div class="empty">Você não possui infrações registradas para o filtro informado.</div>`}
+function infractionVehiclesPage(){return `<h2>Veículos</h2><button class="list-item" onclick="go('infractionVehicle')"><span><strong>${car.model}</strong><small>Placa ${car.plate}</small></span><span class="arrow">›</span></button>`}
+function infractionVehiclePage(){return `<div class="filter">Filtro de consulta • Período</div><div class="notice">Sistema de Notificação Eletrônica (SNE): consulte os canais oficiais para informações sobre notificações e descontos.</div><div class="empty">Você não possui infrações registradas para o filtro informado.</div>`}
+function crlvPage(){return `<div class="card">${doc('CERTIFICADO DE LICENCIAMENTO',4)}${dots(4)}<button class="secondary" style="width:100%" onclick="docPage=(docPage+1)%4;render()">PRÓXIMA PÁGINA</button><div class="action-row"><button class="secondary" onclick="msg('Compartilhamento indisponível')">COMPARTILHAR</button><button class="secondary" onclick="msg('Exportação indisponível')">EXPORTAR</button><button class="secondary" onclick="msg('Remoção indisponível')">REMOVER</button></div><button class="primary" onclick="confirmDocument()">ADICIONAR DOCUMENTO</button></div>`}
+function confirmDocument(){modal('Documento adicionado',`<div style="text-align:center;font-size:38px;color:#16864b">✓</div><p>Você adicionou seu documento demonstrativo com sucesso. Deseja avaliar o aplicativo?</p><button class="secondary" style="width:100%;margin:5px 0" onclick="vehicleAdded=true;closeModal();go('vehicles')">MAIS TARDE</button><button class="secondary" style="width:100%;margin:5px 0" onclick="vehicleAdded=true;closeModal();go('vehicles')">AVALIAR</button><button class="secondary" style="width:100%;margin:5px 0" onclick="vehicleAdded=true;closeModal();go('vehicles')">NÃO, OBRIGADO</button>`)}
+function historyPage(){return `<div class="card"><div class="empty">Nenhum registro de emissão disponível.</div></div>`}
 render();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=14').catch(()=>{}));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=15').catch(()=>{}))}
 </script>
 </body>
 </html>
